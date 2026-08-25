@@ -25,7 +25,7 @@ func BuildRouteTable(K, X, dt float64, inflow []float64) (RouteTable, error) {
 	}
 	return RouteTable{
 		K: K, X: X, Dt: dt,
-		Inflow: inflow, Outflow: alignOutflowPeriod(result.Outflow),
+		Inflow: inflow, Outflow: result.Outflow,
 		VolumeError: result.VolumeError,
 	}, nil
 }
