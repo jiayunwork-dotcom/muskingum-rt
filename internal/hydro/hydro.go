@@ -177,19 +177,7 @@ func SaveCSV(path string, values []float64, dt float64) error {
 	}
 	defer file.Close()
 	writer := csv.NewWriter(file)
-	if err := writer.Write([]string{"t", "q"}); err != nil {
-		return err
-	}
-	for i, value := range values {
-		if err := writer.Write([]string{
-			strconv.FormatFloat(float64(i)*dt, 'g', -1, 64),
-			strconv.FormatFloat(value, 'g', -1, 64),
-		}); err != nil {
-			return err
-		}
-	}
-	writer.Flush()
-	return writer.Error()
+	return writeSeriesCSV(writer, seriesTimes(values, dt), values)
 }
 
 func LoadCSV(path string) ([]float64, float64, error) {
