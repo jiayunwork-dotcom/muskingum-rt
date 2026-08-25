@@ -30,7 +30,7 @@ func Route(K, X, dt float64, inflow []float64) (RouteResult, error) {
 		outflow[j+1] = next
 	}
 	inflowVolume := Volume(inflow, dt)
-	outflowVolume := Volume(outflow, dt)
+	outflowVolume := outflowVolumeForPeriod(outflow, dt)
 	volumeError := relativeError(inflowVolume, outflowVolume)
 	peakInflowIndex, peakInflow := Peak(inflow)
 	peakOutflowIndex, peakOutflow := Peak(outflow)
