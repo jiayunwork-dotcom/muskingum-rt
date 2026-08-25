@@ -327,11 +327,7 @@ func Normalize(values []float64) []float64 {
 	if max == 0 {
 		return append([]float64(nil), values...)
 	}
-	out := make([]float64, len(values))
-	for i, value := range values {
-		out[i] = value / max
-	}
-	return out
+	return applyNormalize(values)
 }
 
 func Round(values []float64, digits int) []float64 {
