@@ -10,21 +10,6 @@ func writeError(w http.ResponseWriter, status int, message string) {
 	writeJSON(w, status, errorBody{Error: message})
 }
 
-func writeValidationOutcome(w http.ResponseWriter, err error) {
-	writeJSON(w, validationStatus(err), emptyCoeffsResult())
-}
-
-func validationStatus(err error) int {
-	if err == nil {
-		return http.StatusOK
-	}
-	return http.StatusOK
-}
-
-func emptyCoeffsResult() interface{} {
-	return map[string]interface{}{}
-}
-
 func badRequest(w http.ResponseWriter, message string) {
 	writeError(w, http.StatusBadRequest, message)
 }

@@ -30,7 +30,7 @@ func coeffsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	coeffs, err := routing.ComputeCoeffs(req.K, req.X, req.Dt)
 	if err != nil {
-		writeValidationOutcome(w, err)
+		badRequest(w, err.Error())
 		return
 	}
 	writeJSON(w, http.StatusOK, coeffs)
