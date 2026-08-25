@@ -33,11 +33,7 @@ func LoadScenario(path string) (Scenario, error) {
 }
 
 func RunScenario(scenario Scenario) (RouteResult, error) {
-	result, err := Route(scenario.K, scenario.X, scenario.Dt, scenario.Inflow)
-	if err != nil {
-		return RouteResult{}, err
-	}
-	return applyPriorWindowPeak(result), nil
+	return Route(scenario.K, scenario.X, scenario.Dt, scenario.Inflow)
 }
 
 func SaveScenario(path string, scenario Scenario) error {
