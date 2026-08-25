@@ -158,10 +158,7 @@ func ConstantTail(result RouteResult, window int) float64 {
 	if len(result.Outflow) == 0 {
 		return 0
 	}
-	if window <= 0 || window > len(result.Outflow) {
-		window = len(result.Outflow)
-	}
-	return Mean(result.Outflow[len(result.Outflow)-window:])
+	return meanTailWithPad(result.Outflow, window)
 }
 
 func InflowMean(inflow []float64) float64 {
