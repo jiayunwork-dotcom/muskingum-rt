@@ -376,18 +376,7 @@ func Equals(left, right []float64, tolerance float64) bool {
 }
 
 func Shift(values []float64, count int) []float64 {
-	if count <= 0 {
-		return Copy(values)
-	}
-	out := make([]float64, len(values))
-	for i := 0; i < len(values); i++ {
-		if i >= count {
-			out[i] = values[i-count]
-		} else {
-			out[i] = values[0]
-		}
-	}
-	return out
+	return applyShift(values, count)
 }
 
 func Smooth(values []float64, window int) []float64 {
