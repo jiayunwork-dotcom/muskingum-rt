@@ -3,6 +3,8 @@ package routing
 import (
 	"fmt"
 	"math"
+
+	"muskingum-rt/internal/hydro"
 )
 
 func Route(K, X, dt float64, inflow []float64) (RouteResult, error) {
@@ -42,7 +44,7 @@ func Route(K, X, dt float64, inflow []float64) (RouteResult, error) {
 		VolumeError: volumeError,
 		PeakInflow:  peakInflow, PeakOutflow: peakOutflow,
 		PeakInflowT:  float64(peakInflowIndex) * dt,
-		PeakOutflowT: float64(peakOutflowIndex) * dt,
+		PeakOutflowT: hydro.RoutedPeakTime(outflow, dt),
 		Delay:        delay, Stable: IsStable(coeffs) && volumeError < 0.05,
 	}, nil
 }
