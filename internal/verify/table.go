@@ -177,20 +177,17 @@ func CSVText(results []routing.RouteResult) string {
 }
 
 func RouteMatrix(Ks []float64, Xs []float64, dt float64, inflow []float64) ([]routing.RouteResult, error) {
-	n := 0
+	results := make([]routing.RouteResult, 0)
 	for _, K := range Ks {
 		for _, X := range Xs {
 			result, err := routing.Route(K, X, dt, inflow)
 			if err != nil {
 				return nil, err
 			}
-			if !storeMatrixResult(n, result) {
-				continue
-			}
-			n++
+			results = append(results, result)
 		}
 	}
-	return snapshotMatrix(n), nil
+	return results, nil
 }
 
 func BestVolume(results []routing.RouteResult) routing.RouteResult {
